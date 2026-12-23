@@ -1,17 +1,15 @@
 class Solution {
     public int[] twoSum(int[] nums, int target) {
         
-        HashMap<Integer,Integer> mpp = new HashMap<>();
+        HashMap<Integer,Integer> seen = new HashMap<>();
 
-        for(int i = 0; i < nums.length ; i++){
-
-            int complement = target - nums[i];
-
-            if(mpp.containsKey(complement)){
-                return new int[]{mpp.get(complement),i};
+        for(int i = 0 ;i < nums.length ; i++)
+        {
+            if(seen.containsKey(target - nums[i]))
+            {
+                return new int[]{seen.get(target - nums[i]),i};
             }
-
-            mpp.put(nums[i],i);
+            seen.put(nums[i],i);
         }
 
         return new int[]{-1,-1};
